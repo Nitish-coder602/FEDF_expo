@@ -1,0 +1,52 @@
+
+🚀 HOW TO RUN YOUR GYANI PROJECT (Frontend + Backend)
+
+--------------------------------------------
+📂 PROJECT STRUCTURE (You already have this)
+--------------------------------------------
+FEDF expo/
+│
+├── gyani.html        👈 frontend file
+├── server.js         👈 backend file
+├── package.json
+├── package-lock.json
+└── node_modules/
+
+--------------------------------------------
+🧭 EACH TIME YOU OPEN VS CODE
+--------------------------------------------
+
+1️⃣ Open VS Code and load your project folder:
+   File → Open Folder → select your 'FEDF expo' folder
+
+2️⃣ Open a new terminal in VS Code:
+   Shortcut: Ctrl + `   (backtick key below Esc)
+
+3️⃣ Run the backend (Node.js server):
+   node server.js
+   ✅ You should see:
+      "Backend running at http://localhost:5000"
+
+4️⃣ Open another terminal (Ctrl + Shift + `)
+   Run the frontend:
+   npx serve .
+   ✅ You should see:
+      "Serving! Local: http://localhost:3000"
+
+5️⃣ Open your browser and go to:
+   http://localhost:3000/gyani.html
+
+--------------------------------------------
+💡 OPTIONAL TESTS
+--------------------------------------------
+• To check leaderboard data directly, open:
+  http://localhost:5000/api/leaderboard
+
+• To stop servers, press Ctrl + C in each terminal.
+
+--------------------------------------------
+✅ SHORTCUT RECAP
+--------------------------------------------
+node server.js     → start backend (port 5000)
+npx serve .        → start frontend (port 3000)
+http://localhost:3000/gyani.html  → open your app

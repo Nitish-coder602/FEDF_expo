@@ -1,0 +1,1686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LinguaFusion - Revolutionary Language Learning</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Navigation */
+        nav {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: white;
+            text-decoration: none;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.7rem 1.5rem;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, #ff6b6b, #ee5a24);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-top: 80px;
+            padding: 2rem 0;
+        }
+
+        .hero {
+            text-align: center;
+            color: white;
+            padding: 4rem 0;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, #fff, #f1c40f);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        /* Features Grid */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin: 4rem 0;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 2rem;
+            color: white;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #f1c40f;
+        }
+
+        /* Auth Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            border-radius: 20px;
+            padding: 3rem;
+            width: 90%;
+            max-width: 400px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .modal h2 {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: #333;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #555;
+            font-weight: 600;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .close {
+            position: absolute;
+            top: 1rem;
+            right: 1.5rem;
+            font-size: 2rem;
+            cursor: pointer;
+            color: #999;
+        }
+
+        .close:hover {
+            color: #333;
+        }
+
+        .auth-switch {
+            text-align: center;
+            margin-top: 1rem;
+            color: #666;
+        }
+
+        .auth-switch a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        /* Dashboard */
+        .dashboard {
+            display: none;
+            padding: 2rem 0;
+        }
+
+        .dashboard-header {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            color: white;
+            text-align: center;
+            transition: all 0.5s ease;
+        }
+
+        .mood-selector {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+
+        .mood-btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 15px;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+
+        .mood-btn:hover, .mood-btn.active {
+            background: linear-gradient(45deg, #ff6b6b, #ee5a24);
+            transform: scale(1.05);
+        }
+
+        .learning-modules {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .module-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 2rem;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .module-card:hover {
+            border-color: #f1c40f;
+            transform: translateY(-5px);
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 5px;
+            margin: 1rem 0;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(45deg, #f1c40f, #f39c12);
+            border-radius: 5px;
+            transition: width 0.3s ease;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 1.5rem;
+            text-align: center;
+            color: white;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #f1c40f;
+        }
+
+        /* Gesture Learning */
+        .gesture-demo {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 2rem;
+            margin: 2rem 0;
+            color: white;
+            text-align: center;
+        }
+
+        .gesture-visual {
+            font-size: 5rem;
+            margin: 2rem 0;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+
+        .cultural-tip {
+            background: linear-gradient(45deg, #3498db, #2980b9);
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+            color: white;
+        }
+
+        /* AR Simulation */
+        .ar-container {
+            background: rgba(0, 0, 0, 0.8);
+            border-radius: 20px;
+            padding: 2rem;
+            margin: 2rem 0;
+            color: white;
+            position: relative;
+            min-height: 400px;
+            display: none;
+        }
+
+        .ar-viewfinder {
+            border: 3px solid #00ff00;
+            border-radius: 10px;
+            width: 100%;
+            height: 300px;
+            position: relative;
+            background: linear-gradient(45deg, #1a1a1a, #2a2a2a);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            margin-bottom: 2rem;
+        }
+
+        .ar-object {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid #00ff00;
+            border-radius: 10px;
+            padding: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            font-size: 2rem;
+        }
+
+        .ar-object:hover {
+            background: rgba(0, 255, 0, 0.2);
+            transform: scale(1.1);
+        }
+
+        .ar-translation {
+            position: absolute;
+            background: rgba(0, 255, 0, 0.9);
+            color: black;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            font-weight: bold;
+            transform: translateY(-100%);
+            opacity: 0;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-100%);
+            white-space: nowrap;
+        }
+
+        .ar-object.active .ar-translation {
+            opacity: 1;
+            transform: translateX(-50%) translateY(-120%);
+        }
+
+        /* Cultural Immersion */
+        .cultural-scenario {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 2rem;
+            margin: 2rem 0;
+            color: white;
+            display: none;
+        }
+
+        .scenario-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .option-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 10px;
+            padding: 1rem;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .option-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: #f1c40f;
+        }
+
+        .option-btn.correct {
+            background: rgba(46, 204, 113, 0.3);
+            border-color: #2ecc71;
+        }
+
+        .option-btn.incorrect {
+            background: rgba(231, 76, 60, 0.3);
+            border-color: #e74c3c;
+        }
+
+        /* Translation Game */
+        .translation-game {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 2rem;
+            margin: 2rem 0;
+            color: white;
+            display: none;
+        }
+
+        .translation-chain {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .translation-step {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 1rem;
+            flex: 1;
+            min-width: 150px;
+            text-align: center;
+            position: relative;
+        }
+
+        .translation-arrow {
+            font-size: 2rem;
+            color: #f1c40f;
+        }
+
+        .fix-input {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 1rem;
+            margin: 1rem 0;
+        }
+
+        .fix-input::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* Silent Practice */
+        .silent-practice {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 2rem;
+            margin: 2rem 0;
+            color: white;
+            display: none;
+        }
+
+        .typing-challenge {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+            padding: 2rem;
+            margin: 1rem 0;
+            font-family: monospace;
+        }
+
+        .typing-input {
+            width: 100%;
+            padding: 1rem;
+            border: none;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.9);
+            font-size: 1.2rem;
+            margin: 1rem 0;
+        }
+
+        /* Leaderboard */
+        .leaderboard {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 2rem;
+            margin: 2rem 0;
+            color: white;
+            display: none;
+        }
+
+        .leaderboard-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            margin: 0.5rem 0;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .leaderboard-item:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .rank {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #f1c40f;
+            width: 50px;
+        }
+
+        .user-info {
+            flex: 1;
+            margin-left: 1rem;
+        }
+
+        .points {
+            font-weight: bold;
+            color: #2ecc71;
+        }
+
+        /* Achievements */
+        .achievements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .achievement-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 1.5rem;
+            text-align: center;
+            color: white;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .achievement-card.unlocked {
+            border-color: #f1c40f;
+            background: rgba(241, 196, 15, 0.2);
+        }
+
+        .achievement-card.locked {
+            opacity: 0.5;
+            filter: grayscale(100%);
+        }
+
+        .achievement-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Voice Recognition Indicator */
+        .voice-indicator {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #e74c3c, #c0392b);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 1rem auto;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .voice-indicator.listening {
+            animation: pulse 1.5s infinite;
+            background: radial-gradient(circle, #2ecc71, #27ae60);
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        /* Progress Tracking */
+        .detailed-progress {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 2rem;
+            margin: 2rem 0;
+            color: white;
+            display: none;
+        }
+
+        .skill-progress {
+            margin: 1rem 0;
+        }
+
+        .skill-name {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+        }
+
+        .skill-bar {
+            width: 100%;
+            height: 20px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .skill-fill {
+            height: 100%;
+            background: linear-gradient(45deg, #f1c40f, #f39c12);
+            border-radius: 10px;
+            transition: width 0.5s ease;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .features {
+                grid-template-columns: 1fr;
+            }
+            
+            .nav-buttons {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            
+            .mood-selector {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .translation-chain {
+                flex-direction: column;
+            }
+
+            .translation-arrow {
+                transform: rotate(90deg);
+                margin: 0.5rem 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="container">
+            <div class="nav-content">
+                <a href="#" class="logo">🌍 LinguaFusion</a>
+                <div class="nav-buttons" id="navButtons">
+                    <button class="btn btn-secondary" onclick="showLogin()">Login</button>
+                    <button class="btn btn-primary" onclick="showSignup()">Sign Up</button>
+                </div>
+                <div class="nav-buttons" id="userNav" style="display: none;">
+                    <span class="btn btn-secondary" id="userGreeting"></span>
+                    <button class="btn btn-primary" onclick="logout()">Logout</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h2>Welcome Back!</h2>
+            <form id="loginForm" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label for="loginEmail">Email</label>
+                    <input type="email" id="loginEmail" required value="user@example.com">
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" required value="password">
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Login</button>
+            </form>
+            <div class="auth-switch"> Don't have an account? <a href="#" onclick="showSignup()">Sign up here</a> </div>
+        </div>
+    </div>
+
+    <div id="signupModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h2>Join LinguaFusion</h2>
+            <form id="signupForm" onsubmit="handleSignup(event)">
+                <div class="form-group">
+                    <label for="signupName">Name</label>
+                    <input type="text" id="signupName" required value="Alex">
+                </div>
+                <div class="form-group">
+                    <label for="signupEmail">Email</label>
+                    <input type="email" id="signupEmail" required value="alex@example.com">
+                </div>
+                <div class="form-group">
+                    <label for="signupPassword">Password</label>
+                    <input type="password" id="signupPassword" required value="password">
+                </div>
+                <div class="form-group">
+                    <label for="targetLanguage">Learning Language</label>
+                    <select id="targetLanguage" required>
+                        <option value="italian">Italian 🇮🇹</option>
+                        <option value="japanese">Japanese 🇯🇵</option>
+                        <option value="spanish">Spanish 🇪🇸</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Start Learning</button>
+            </form>
+            <div class="auth-switch"> Already have an account? <a href="#" onclick="showLogin()">Login here</a> </div>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <div class="container">
+            <div class="hero" id="heroSection">
+                <h1>Revolutionary Language Learning</h1>
+                <p>Master languages through gestures, culture, and immersive experiences</p>
+                <button class="btn btn-primary" onclick="showSignup()" style="font-size: 1.2rem; padding: 1rem 2rem;">Start Your Journey</button>
+            </div>
+
+            <div class="features" id="featuresSection">
+                <div class="feature-card">
+                    <div class="feature-icon">🤌</div>
+                    <h3>Voice & Gesture Fusion</h3>
+                    <p>Learn Italian hand gestures with phrases, Japanese bowing etiquette with greetings, and cultural body language from around the world.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🏛️</div>
+                    <h3>Cultural Immersion</h3>
+                    <p>Discover traditions, etiquette, and slang. Learn the do's and don'ts of conversation across different cultures.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🔍</div>
+                    <h3>AR Translation</h3>
+                    <p>Point your phone at real objects for instant translations and contextual usage examples in your target language.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🤫</div>
+                    <h3>Silent Practice Mode</h3>
+                    <p>Perfect for commuting! Learn through inner speech, typing, and visual recognition without speaking aloud.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🔄</div>
+                    <h3>"Lost in Translation" Game</h3>
+                    <p>Fix sentences that went through multiple translations. Learn why meanings change and master nuanced communication.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">😊</div>
+                    <h3>Mood-Based Learning</h3>
+                    <p>Tired? Get fun memes. Motivated? Dive deep. The app adapts to your energy level for optimal learning.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🎯</div>
+                    <h3>Daily Missions</h3>
+                    <p>Complete real-world challenges, earn points, and climb leaderboards. Turn learning into an adventure!</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🏆</div>
+                    <h3>Achievements & Badges</h3>
+                    <p>Unlock achievements for milestones like "100 words mastered" or "30-day streak". Celebrate your progress!</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="dashboard" id="dashboardSection">
+        <div class="container">
+            <div class="dashboard-header">
+                <h2 id="headerText">Welcome to Your Learning Journey! 🚀</h2>
+                <p id="headerSubtext">Choose your mood and dive into immersive language learning</p>
+            </div>
+
+            <div class="mood-selector">
+                <button class="mood-btn" onclick="setMood('tired', this)">😴 Tired</button>
+                <button class="mood-btn active" onclick="setMood('motivated', this)">💪 Motivated</button>
+                <button class="mood-btn" onclick="setMood('curious', this)">🤔 Curious</button>
+                <button class="mood-btn" onclick="setMood('playful', this)">🎮 Playful</button>
+            </div>
+
+            <div class="stats">
+                <div class="stat-card">
+                    <div class="stat-number" id="streakCount">7</div>
+                    <div>Day Streak</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="wordsLearned">156</div>
+                    <div>Words Learned</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="pointsEarned">2,340</div>
+                    <div>Points Earned</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="badgesUnlocked">12</div>
+                    <div>Badges Unlocked</div>
+                </div>
+            </div>
+
+            <div class="learning-modules">
+                <div class="module-card" onclick="startGestureLesson()">
+                    <h3>🤌 Voice & Gesture Fusion</h3>
+                    <p>Train natural speech, prosody, and body language together</p>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 65%"></div>
+                    </div>
+                    <small>65% Complete</small>
+                </div>
+
+                <div class="module-card" onclick="startCulturalLesson()">
+                    <h3>🏯 Cultural Mini-Lessons</h3>
+                    <p>Provide micro cultural context that improves pragmatic language use</p>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 30%"></div>
+                    </div>
+                    <small>30% Complete</small>
+                </div>
+
+                <div class="module-card" onclick="startTranslationGame()">
+                    <h3>🔄 Lost in Translation Game</h3>
+                    <p>Build tolerance for ambiguity and teach idioms/colloquialisms</p>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 80%"></div>
+                    </div>
+                    <small>80% Complete</small>
+                </div>
+
+                <div class="module-card" onclick="startARMode()">
+                    <h3>📱 AR/VR Simulation</h3>
+                    <p>Rehearse language in immersive, authentic environments</p>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 45%"></div>
+                    </div>
+                    <small>45% Complete</small>
+                </div>
+
+                <div class="module-card" onclick="startSilentMode()">
+                    <h3>🤫 Silent Practice Mode</h3>
+                    <p>Practice in quiet environments using non-auditory cues</p>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 20%"></div>
+                    </div>
+                    <small>20% Complete</small>
+                </div>
+
+                <div class="module-card" onclick="startDailyMission()">
+                    <h3>🎯 Daily Missions</h3>
+                    <p>Encourage daily practice with bite-sized objectives and rewards</p>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 0%"></div>
+                    </div>
+                    <small>Ready to Start!</small>
+                </div>
+
+                <div class="module-card" onclick="showLeaderboard()">
+                    <h3>🏆 Leaderboard</h3>
+                    <p>See how you rank against other learners</p>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 100%"></div>
+                    </div>
+                    <small>Rank #7 Global</small>
+                </div>
+
+                <div class="module-card" onclick="showAchievements()">
+                    <h3>🎖️ Achievements</h3>
+                    <p>View your badges and unlock new challenges</p>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 75%"></div>
+                    </div>
+                    <small>12/16 Unlocked</small>
+                </div>
+
+                <div class="module-card" onclick="showProgress()">
+                    <h3>📊 Progress Tracker</h3>
+                    <p>Detailed breakdown of your learning journey</p>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 60%"></div>
+                    </div>
+                    <small>Overall Progress</small>
+                </div>
+            </div>
+
+            <div class="gesture-demo" id="gestureDemo" style="display: none;">
+                <h3>🤌 Train Expressive Speech & Gesture (Scenario: Greet at work)</h3>
+                <div class="gesture-visual">🤌</div>
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin: 2rem 0;">
+                    <div>
+                        <h4>🤌 Target Gesture & Timeline:</h4>
+                        <p><strong>Scenario:</strong> "Che cosa succede?" (What's happening?)</p>
+                        <p><strong>Gesture:</strong> Bring all fingertips together (thumb, index, middle, ring, pinky)</p>
+                        <p><strong>Prosody/Tone:</strong> Rising intonation on "succede" (System plays native-model video/audio)</p>
+                        <p><strong>Correction Prompt:</strong> "Raise chin here", "Stress syllable 2" (Feedback on mismatch)</p>
+                    </div>
+                    <div>
+                        <h4>🗣️ Your Practice:</h4>
+                        <p>• User records voice while camera captures gestures.</p>
+                        <p>• AI aligns audio with gesture timeline and shows playback overlay.</p>
+                        <p>• Score: **Pronunciation: 85%** | **Gesture Timing: 75%**</p>
+                        <p>• Next: Retries available and corrective prompts</p>
+                    </div>
+                </div>
+
+                <div class="voice-indicator" id="voiceIndicator" onclick="toggleVoiceRecognition()">
+                    🎤
+                </div>
+                <p id="voiceStatus">Click the microphone to practice pronunciation</p>
+                
+                <div style="display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center;">
+                    <button class="btn btn-primary" onclick="practiceGesture()">Record & Assess</button>
+                    <button class="btn btn-secondary" onclick="nextGesture()">Next Scenario (Boh!)</button>
+                    <button class="btn btn-secondary" onclick="showGestureQuiz()">Test Your Knowledge</button>
+                </div>
+
+                <div id="gestureQuiz" style="display: none; margin-top: 2rem; background: rgba(255, 255, 255, 0.1); padding: 2rem; border-radius: 10px;">
+                    <h4>🧠 Quick Quiz: When would you use this gesture?</h4>
+                    <div style="display: grid; gap: 1rem; margin: 1rem 0;">
+                        <button class="option-btn" onclick="checkGestureAnswer(this, false)">When greeting someone formally</button>
+                        <button class="option-btn" onclick="checkGestureAnswer(this, true)">When you don't understand something</button>
+                        <button class="option-btn" onclick="checkGestureAnswer(this, false)">When saying goodbye</button>
+                        <button class="option-btn" onclick="checkGestureAnswer(this, false)">When ordering food</button>
+                    </div>
+                    <div id="gestureQuizFeedback"></div>
+                </div>
+            </div>
+
+            <div class="ar-container" id="arContainer">
+                <h3>📱 Real-life Simulation Scenario (AR Mode: Café)</h3>
+                <p>Point at objects to see translations, pronunciation, and contextual usage examples</p>
+                <div class="ar-viewfinder">
+                    <div class="ar-object active" style="top: 60%; left: 80%;" onclick="showTranslation(this, 'Coffee', 'Caffè', 'Drink caffè in the morning', 'kah-FEH', 'beverages')"> ☕ <div class="ar-translation">Caffè (Coffee)</div> </div>
+                    <div class="ar-object" style="top: 70%; left: 30%;" onclick="showTranslation(this, 'Window', 'Finestra', 'Open the finestra for fresh air', 'fee-NEH-strah', 'architecture')"> 🪟 <div class="ar-translation">Finestra (Window)</div> </div>
+                    <div class="ar-object" style="top: 30%; left: 50%;" onclick="showTranslation(this, 'Phone', 'Telefono', 'Use your telefono to call', 'teh-LEH-foh-noh', 'technology')"> 📱 <div class="ar-translation">Telefono (Phone)</div> </div>
+                </div>
+                <div id="arDetails" style="background: rgba(255, 255, 255, 0.1); padding: 2rem; border-radius: 10px; margin: 2rem 0; display: block;">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 2rem;">
+                        <div>
+                            <h4>📝 Word Details</h4>
+                            <p><strong>English:</strong> <span id="arEnglish">Coffee</span></p>
+                            <p><strong>Italian:</strong> <span id="arItalian">Caffè</span></p>
+                            <p><strong>Category:</strong> <span id="arCategory">beverages</span></p>
+                        </div>
+                        <div>
+                            <h4>🔊 Pronunciation</h4>
+                            <p><strong>Phonetic:</strong> <span id="arPhonetic">kah-FEH</span></p>
+                            <button class="btn btn-secondary" onclick="playPronunciation()" style="margin-top: 1rem;">🔊 Listen</button>
+                        </div>
+                        <div>
+                            <h4>💬 Usage Examples</h4>
+                            <p id="arExample1">Drink hot caffè in the morning</p>
+                            <p id="arExample2">Italian caffè is very strong</p>
+                        </div>
+                    </div>
+                    <div style="margin-top: 2rem; padding: 1.5rem; background: rgba(46, 204, 113, 0.2); border-radius: 10px;">
+                        <h4>🎯 Quick Practice (Debrief)</h4>
+                        <p>How do you say "<span id="practiceWord">coffee</span>" in Italian?</p>
+                        <input type="text" id="arPracticeInput" class="fix-input" placeholder="Type your answer...">
+                        <button class="btn btn-primary" onclick="checkARPractice()">Check</button>
+                        <div id="arPracticeFeedback" style="margin-top: 1rem;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cultural-scenario" id="culturalScenario">
+                <h3>🇯🇵 Cultural Mini-Lesson: Greet at a Business Meeting</h3>
+                <p>You are meeting your Japanese business partner, Mr. Tanaka, for the first time. How do you greet him?</p>
+                <div class="scenario-options">
+                    <button class="option-btn" onclick="selectOption(this, false)">🤝 Give them a firm handshake</button>
+                    <button class="option-btn" onclick="selectOption(this, true)"> bowed slightly and say "Hajimemashite"</button>
+                    <button class="option-btn" onclick="selectOption(this, false)">🗣️ Say "What's up?" and pat them on the shoulder</button>
+                    <button class="option-btn" onclick="selectOption(this, false)">🫂 Give them a friendly hug</button>
+                </div>
+                <div id="scenarioFeedback" style="margin-top: 1rem;"></div>
+                <button class="btn btn-primary" onclick="nextScenario()" style="display: none;" id="nextScenarioBtn">Next Scenario</button>
+            </div>
+
+            <div class="translation-game" id="translationGame">
+                <h3>🔄 Lost in Translation Challenge</h3>
+                <p>This idiom went through multiple machine translations. Can you fix it?</p>
+                <div class="translation-chain">
+                    <div class="translation-step">
+                        <strong>Original (English)</strong><br> "It's raining cats and dogs" <small style="display: block; margin-top: 0.5rem; opacity: 0.8;">🇺🇸 Idiom meaning: heavy rain</small>
+                    </div>
+                    <div class="translation-arrow">→</div>
+                    <div class="translation-step">
+                        <strong>French (Literal)</strong><br> "Il pleut des chats et des chiens" <small style="display: block; margin-top: 0.5rem; opacity: 0.8;">❌ Machine translation error</small>
+                    </div>
+                    <div class="translation-arrow">→</div>
+                    <div class="translation-step">
+                        <strong>Vietnamese (Literal)</strong><br> "Mưa mèo và chó" <small style="display: block; margin-top: 0.5rem; opacity: 0.8;">❌ Meaning completely lost</small>
+                    </div>
+                    <div class="translation-arrow">→</div>
+                    <div class="translation-step">
+                        <strong>Back to English</strong><br> "Rain of felines and canines" <small style="display: block; margin-top: 0.5rem; opacity: 0.8;">🤔 Makes no sense!</small>
+                    </div>
+                </div>
+                <div style="background: rgba(255, 255, 255, 0.1); padding: 1.5rem; border-radius: 10px; margin: 2rem 0;">
+                    <h4>🎯 Your Fix:</h4>
+                    <p>What is the most accurate, natural-sounding **English** phrase for heavy rain?</p>
+                    <input type="text" id="translationFix" class="fix-input" placeholder="Type your fix here...">
+                    <button class="btn btn-primary" onclick="checkTranslation()">Submit Fix</button>
+                    <button class="btn btn-secondary" onclick="loadNewChallenge('heavy rain')">New Challenge</button>
+                    <div id="translationFeedback" style="margin-top: 1rem;"></div>
+                </div>
+            </div>
+
+            <div class="silent-practice" id="silentPractice">
+                <h3>🤫 Silent Practice Mode</h3>
+                <p>Perfect for learning on the go! Master languages through visual and mental practice without speaking aloud.</p>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin: 2rem 0;">
+                    <div style="background: rgba(255, 255, 255, 0.1); padding: 1.5rem; border-radius: 10px;">
+                        <h4>🧠 Why Silent Learning Works:</h4>
+                        <p>• **Lip-sync/Lip movements:** Your brain forms language pathways through mental practice</p>
+                        <p>• **Inner Speech:** Thinking in the target language builds fluency</p>
+                        <p>• **Visual Memory:** Associating words with images strengthens recall</p>
+                        <p>• **Gestures:** Practice silent gesture library to reinforce meaning</p>
+                    </div>
+                    <div style="background: rgba(255, 255, 255, 0.1); padding: 1.5rem; border-radius: 10px;">
+                        <h4>📊 Your Silent Progress:</h4>
+                        <p>• Lip-Shape Accuracy: **92%**</p>
+                        <p>• Silent Sessions: **12**</p>
+                        <p>• Words Practiced: **89**</p>
+                        <p>• Streak: **12 days**</p>
+                    </div>
+                </div>
+                <div class="typing-challenge">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                        <p><strong>Task:</strong> Type the Italian translation of the spoken sentence (Lip-Read Mode).</p>
+                        <div style="background: rgba(241, 196, 15, 0.3); padding: 0.5rem 1rem; border-radius: 20px; font-size: 0.9rem;"> ⏱️ <span id="silentTimer">30</span>s</div>
+                    </div>
+                    <p>“Grazie” (Simulated Native Silent-Video)</p>
+                    <p style="margin-top: 1rem; font-size: 0.9rem; opacity: 0.8;">Think the pronunciation in your head: "Grah-tsee-eh"</p>
+                    <input type="text" id="silentAnswer" class="typing-input" placeholder="Type your answer...">
+                    <button class="btn btn-primary" onclick="checkSilentAnswer()">Check Accuracy</button>
+                    <button class="btn btn-secondary" onclick="loadNewSilentChallenge()">Next Task</button>
+                    <div id="silentFeedback" style="margin-top: 1rem;"></div>
+                </div>
+            </div>
+
+            <div class="leaderboard" id="leaderboard">
+                <h3>🏆 Global Leaderboard (Gamification)</h3>
+                <div class="leaderboard-item">
+                    <div class="rank">1</div>
+                    <div class="user-info">
+                        <div><strong>Language Legend</strong></div>
+                        <div>🇪🇸 Spanish Master</div>
+                    </div>
+                    <div class="points">5,890 pts</div>
+                </div>
+                <div class="leaderboard-item">
+                    <div class="rank">2</div>
+                    <div class="user-info">
+                        <div><strong>Global Traveler</strong></div>
+                        <div>🇯🇵 Japanese Learner</div>
+                    </div>
+                    <div class="points">4,120 pts</div>
+                </div>
+                <div class="leaderboard-item" style="background: rgba(241, 196, 15, 0.2);">
+                    <div class="rank">7</div>
+                    <div class="user-info">
+                        <div><strong>You</strong></div>
+                        <div>🇮🇹 Italian Learner</div>
+                    </div>
+                    <div class="points" id="myLeaderboardPoints">2,340 pts</div>
+                </div>
+                <button class="btn btn-secondary" onclick="hideLeaderboard()">Back to Dashboard</button>
+            </div>
+
+            <div class="achievements-grid" id="achievements" style="display: none;">
+                <h3 style="grid-column: 1/-1; color: white; text-align: center;">🎖️ Your Achievements (Rewards)</h3>
+                <div class="achievement-card unlocked">
+                    <div class="achievement-icon">🔥</div>
+                    <h4>First Streak</h4>
+                    <p>Complete 3 days in a row</p>
+                </div>
+                <div class="achievement-card unlocked">
+                    <div class="achievement-icon">💯</div>
+                    <h4>Century Club</h4>
+                    <p>Learn 100 words</p>
+                </div>
+                <div class="achievement-card unlocked">
+                    <div class="achievement-icon">🤌</div>
+                    <h4>Gesture Master</h4>
+                    <p>Perfect 10 Italian gestures</p>
+                </div>
+                <div class="achievement-card unlocked">
+                    <div class="achievement-icon">🎯</div>
+                    <h4>Mission Possible</h4>
+                    <p>Complete 5 daily missions</p>
+                </div>
+                <div class="achievement-card locked">
+                    <div class="achievement-icon">👑</div>
+                    <h4>Language Royalty</h4>
+                    <p>Reach 30-day streak</p>
+                </div>
+                <div class="achievement-card locked">
+                    <div class="achievement-icon">🌍</div>
+                    <h4>Polyglot</h4>
+                    <p>Learn 3 languages</p>
+                </div>
+                <button class="btn btn-secondary" onclick="hideAchievements()" style="grid-column: 1/-1; margin-top: 2rem;">Back to Dashboard</button>
+            </div>
+
+            <div class="detailed-progress" id="progressTracker">
+                <h3>📊 Your Detailed Progress (Metrics)</h3>
+                <div class="skill-progress">
+                    <div class="skill-name">
+                        <span>Vocabulary</span>
+                        <span>156/500 words</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-fill" style="width: 31%"></div>
+                    </div>
+                </div>
+                <div class="skill-progress">
+                    <div class="skill-name">
+                        <span>Pronunciation / Prosody Score</span>
+                        <span>78% accuracy</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-fill" style="width: 78%; background: linear-gradient(45deg, #ff6b6b, #ee5a24);"></div>
+                    </div>
+                </div>
+                <div class="skill-progress">
+                    <div class="skill-name">
+                        <span>Gesture-Timing Accuracy</span>
+                        <span>75% accuracy</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-fill" style="width: 75%; background: linear-gradient(45deg, #f1c40f, #f39c12);"></div>
+                    </div>
+                </div>
+                <div class="skill-progress">
+                    <div class="skill-name">
+                        <span>Cultural Knowledge</span>
+                        <span>8/15 topics</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-fill" style="width: 53%; background: linear-gradient(45deg, #3498db, #2980b9);"></div>
+                    </div>
+                </div>
+                <div class="skill-progress">
+                    <div class="skill-name">
+                        <span>Tries-to-Target Ratio (Efficiency)</span>
+                        <span>2.5 (Goal: < 2.0)</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-fill" style="width: 50%; background: linear-gradient(45deg, #e67e22, #d35400);"></div>
+                    </div>
+                </div>
+                <button class="btn btn-secondary" onclick="hideProgress()">Back to Dashboard</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentUser = null;
+        let userStats = { streak: 7, wordsLearned: 156, points: 2340, badges: 12 };
+
+        // --- AUTH FUNCTIONS ---
+
+        function showLogin() {
+            closeModal();
+            document.getElementById('loginModal').style.display = 'block';
+        }
+
+        function showSignup() {
+            closeModal();
+            document.getElementById('signupModal').style.display = 'block';
+        }
+
+        function closeModal() {
+            document.getElementById('loginModal').style.display = 'none';
+            document.getElementById('signupModal').style.display = 'none';
+        }
+
+        // --- CONNECTED TO BACKEND ---
+const API_URL = "http://localhost:5000/api";
+
+async function handleSignup(event) {
+  event.preventDefault();
+  const name = document.getElementById("signupName").value;
+  const email = document.getElementById("signupEmail").value;
+  const password = document.getElementById("signupPassword").value;
+  const language = document.getElementById("targetLanguage").value;
+
+  const res = await fetch(`${API_URL}/signup`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ name, email, password, language })
+  });
+
+  const data = await res.json();
+  if (res.ok) {
+    currentUser = data.user;
+    showDashboard();
+    closeModal();
+  } else {
+    alert(data.message);
+  }
+}
+
+async function handleLogin(event) {
+  event.preventDefault();
+  const email = document.getElementById("loginEmail").value;
+  const password = document.getElementById("loginPassword").value;
+
+  const res = await fetch(`${API_URL}/login`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ email, password })
+  });
+
+  const data = await res.json();
+  if (res.ok) {
+    currentUser = data.user;
+    showDashboard();
+    closeModal();
+  } else {
+    alert(data.message);
+  }
+}
+
+
+        function logout() {
+            currentUser = null;
+            document.getElementById('heroSection').style.display = 'block';
+            document.getElementById('featuresSection').style.display = 'grid';
+            document.getElementById('dashboardSection').style.display = 'none';
+            document.getElementById('navButtons').style.display = 'flex';
+            document.getElementById('userNav').style.display = 'none';
+            hideAllSections();
+        }
+
+        // --- UTILITY & STATS FUNCTIONS ---
+
+        function updateStats() {
+            document.getElementById('streakCount').textContent = userStats.streak;
+            document.getElementById('wordsLearned').textContent = userStats.wordsLearned;
+            document.getElementById('pointsEarned').textContent = userStats.points.toLocaleString();
+            document.getElementById('myLeaderboardPoints').textContent = userStats.points.toLocaleString() + ' pts';
+            document.getElementById('badgesUnlocked').textContent = userStats.badges;
+        }
+
+        function showDashboard() {
+            document.getElementById('heroSection').style.display = 'none';
+            document.getElementById('featuresSection').style.display = 'none';
+            document.getElementById('dashboardSection').style.display = 'block';
+            document.getElementById('navButtons').style.display = 'none';
+            document.getElementById('userNav').style.display = 'flex';
+            document.getElementById('userGreeting').textContent = `Hello, ${currentUser.name}! 👋`;
+            updateStats();
+            // Ensure motivated mood is active on first login/show
+            setMood('motivated', document.querySelector('.mood-btn[onclick*="motivated"]'));
+        }
+
+        function hideAllSections() {
+            document.getElementById('gestureDemo').style.display = 'none';
+            document.getElementById('arContainer').style.display = 'none';
+            document.getElementById('culturalScenario').style.display = 'none';
+            document.getElementById('translationGame').style.display = 'none';
+            document.getElementById('silentPractice').style.display = 'none';
+            document.getElementById('leaderboard').style.display = 'none';
+            document.getElementById('achievements').style.display = 'none';
+            document.getElementById('progressTracker').style.display = 'none';
+        }
+
+        // --- FEATURE 6: MOOD-BASED LEARNING ---
+
+        function setMood(mood, element) {
+            const headerText = document.getElementById('headerText');
+            const headerSubtext = document.getElementById('headerSubtext');
+            const dashboardHeader = document.querySelector('.dashboard-header');
+
+            document.querySelectorAll('.mood-btn').forEach(btn => btn.classList.remove('active'));
+            if (element) {
+                element.classList.add('active');
+            }
+
+            // Define mood styles and text
+            const moodData = {
+                'tired': {
+                    color: 'rgba(255, 165, 0, 0.2)',
+                    gradient: 'linear-gradient(45deg, #e67e22, #f39c12)',
+                    text: 'Take it easy! 😴',
+                    subtext: 'Short, fun micro-challenges and calm stories await.'
+                },
+                'motivated': {
+                    color: 'rgba(46, 204, 113, 0.2)',
+                    gradient: 'linear-gradient(45deg, #2ecc71, #27ae60)',
+                    text: 'Ready for intensive learning? 💪',
+                    subtext: 'Let\'s dive deep into advanced topics and drills!'
+                },
+                'curious': {
+                    color: 'rgba(52, 152, 219, 0.2)',
+                    gradient: 'linear-gradient(45deg, #3498db, #2980b9)',
+                    text: 'Let\'s explore together! 🤔',
+                    subtext: 'Discover fascinating cultural insights and language mysteries.'
+                },
+                'playful': {
+                    color: 'rgba(155, 89, 182, 0.2)',
+                    gradient: 'linear-gradient(45deg, #9b59b6, #8e44ad)',
+                    text: 'Game time! 🎮',
+                    subtext: 'Learn through fun games, challenges, and interactive experiences.'
+                }
+            };
+
+            const data = moodData[mood];
+            dashboardHeader.style.background = data.color;
+            dashboardHeader.style.border = `2px solid ${data.gradient.split(',')[1].replace(')', '')})`;
+            headerText.textContent = data.text;
+            headerSubtext.textContent = data.subtext;
+        }
+
+        // --- FEATURE 7: DAILY MISSIONS / GAMIFICATION ---
+
+        function startDailyMission() {
+            alert('🎯 Today\'s Mission: Introduce Yourself in Spanish to a native speaker\n\nReward: 100 points + "First Introduction" badge! 🏆');
+            userStats.points += 100;
+            userStats.badges += 1;
+            updateStats();
+        }
+
+        function showLeaderboard() {
+            hideAllSections();
+            document.getElementById('leaderboard').style.display = 'block';
+            document.getElementById('leaderboard').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function hideLeaderboard() {
+            document.getElementById('leaderboard').style.display = 'none';
+        }
+
+        function showAchievements() {
+            hideAllSections();
+            document.getElementById('achievements').style.display = 'grid';
+            document.getElementById('achievements').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function hideAchievements() {
+            document.getElementById('achievements').style.display = 'none';
+        }
+
+        function showProgress() {
+            hideAllSections();
+            document.getElementById('progressTracker').style.display = 'block';
+            document.getElementById('progressTracker').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function hideProgress() {
+            document.getElementById('progressTracker').style.display = 'none';
+        }
+
+
+        // --- FEATURE 1: GESTURE/SPEECH FUSION ---
+
+        function startGestureLesson() {
+            hideAllSections();
+            document.getElementById('gestureDemo').style.display = 'block';
+            document.getElementById('gestureDemo').scrollIntoView({ behavior: 'smooth' });
+            document.getElementById('gestureQuiz').style.display = 'none';
+            document.getElementById('gestureQuizFeedback').innerHTML = '';
+        }
+
+        function toggleVoiceRecognition() {
+            const indicator = document.getElementById('voiceIndicator');
+            const status = document.getElementById('voiceStatus');
+            if (indicator.classList.contains('listening')) {
+                indicator.classList.remove('listening');
+                status.textContent = 'Click the microphone to practice pronunciation';
+            } else {
+                indicator.classList.add('listening');
+                status.textContent = 'Listening... Speak "Che cosa succede?" and perform the gesture';
+            }
+        }
+
+        function practiceGesture() {
+            alert('🤌 Great job practicing!\n\nAI Assessment:\n- Pronunciation Score: 92% (Excellent prosody!)\n- Gesture Timing: 85% (Need a quicker snap of the hand)\n\n+25 points earned! 🎉');
+            userStats.points += 25;
+            updateStats();
+        }
+
+        function nextGesture() {
+            alert('Loading next scenario: "Boh!" (I don\'t know)');
+            document.querySelector('.gesture-demo h3').textContent = '🤷‍♂️ Train Expressive Speech & Gesture (Scenario: I don\'t know)';
+            document.querySelector('.gesture-visual').textContent = '🤷‍♂️';
+            document.querySelector('.gesture-visual').style.animation = 'none'; // Stop bounce for shrug
+            document.getElementById('gestureQuiz').style.display = 'none';
+        }
+
+        function showGestureQuiz() {
+            document.getElementById('gestureQuiz').style.display = 'block';
+            document.getElementById('gestureQuiz').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function checkGestureAnswer(element, isCorrect) {
+            document.querySelectorAll('#gestureQuiz .option-btn').forEach(btn => {
+                btn.classList.remove('correct', 'incorrect');
+            });
+            if (isCorrect) {
+                element.classList.add('correct');
+                document.getElementById('gestureQuizFeedback').innerHTML = '<div style="color: #2ecc71; font-weight: bold;">🎉 Correct! This gesture is perfect for expressing confusion or asking "what?" +30 points!</div>';
+                userStats.points += 30;
+                updateStats();
+            } else {
+                element.classList.add('incorrect');
+                document.getElementById('gestureQuizFeedback').innerHTML = '<div style="color: #e74c3c; font-weight: bold;">❌ Not quite! This gesture is used when you don\'t understand something or want clarification.</div>';
+            }
+        }
+
+
+        // --- FEATURE 2: CULTURAL MINI-LESSONS ---
+
+        function startCulturalLesson() {
+            hideAllSections();
+            document.getElementById('culturalScenario').style.display = 'block';
+            document.getElementById('culturalScenario').scrollIntoView({ behavior: 'smooth' });
+            // Set initial state for the first scenario
+            document.querySelector('#culturalScenario h3').textContent = '🇯🇵 Cultural Mini-Lesson: Greet at a Business Meeting';
+            document.querySelector('#culturalScenario p').textContent = 'You are meeting your Japanese business partner, Mr. Tanaka, for the first time. How do you greet him?';
+            const options = document.querySelectorAll('#culturalScenario .option-btn');
+            options[0].innerHTML = '🤝 Give them a firm handshake';
+            options[0].onclick = () => selectOption(options[0], false);
+            options[1].innerHTML = ' bowed slightly and say "Hajimemashite"';
+            options[1].onclick = () => selectOption(options[1], true);
+            options[2].innerHTML = '🗣️ Say "What\'s up?" and pat them on the shoulder';
+            options[2].onclick = () => selectOption(options[2], false);
+            options[3].innerHTML = '🫂 Give them a friendly hug';
+            options[3].onclick = () => selectOption(options[3], false);
+            document.getElementById('scenarioFeedback').innerHTML = '';
+            document.getElementById('nextScenarioBtn').style.display = 'none';
+            document.querySelectorAll('.option-btn').forEach(btn => btn.classList.remove('correct', 'incorrect'));
+        }
+
+        function selectOption(element, isCorrect) {
+            document.querySelectorAll('#culturalScenario .option-btn').forEach(btn => { btn.classList.remove('correct', 'incorrect'); });
+
+            if (isCorrect) {
+                element.classList.add('correct');
+                document.getElementById('scenarioFeedback').innerHTML = '<div style="color: #2ecc71; font-weight: bold;">✅ Correct! Bowing and saying "Hajimemashite" (Nice to meet you) is the proper formal greeting in Japanese business culture. +50 points!</div>';
+                userStats.points += 50;
+                updateStats();
+            } else {
+                element.classList.add('incorrect');
+                document.getElementById('scenarioFeedback').innerHTML = '<div style="color: #e74c3c; font-weight: bold;">❌ Not quite right. In Japanese business culture, a slight bow with "Hajimemashite" is most appropriate for first meetings.</div>';
+            }
+            document.getElementById('nextScenarioBtn').style.display = 'block';
+        }
+
+        function nextScenario() {
+            // Simulate next scenario
+            document.querySelector('#culturalScenario h3').textContent = '🇪🇸 Cultural Mini-Lesson: Dining in Spain';
+            document.querySelector('#culturalScenario p').textContent = 'You\'re invited to dinner at 9 PM. When should you arrive?';
+            const options = document.querySelectorAll('#culturalScenario .option-btn');
+            options[0].innerHTML = '🕘 Arrive exactly at 9:00 PM';
+            options[0].onclick = () => selectOption(options[0], false);
+            options[1].innerHTML = '🕘 Arrive 15-30 minutes late';
+            options[1].onclick = () => selectOption(options[1], true); // Being slightly late is culturally acceptable
+            options[2].innerHTML = '🕗 Arrive 15 minutes early';
+            options[2].onclick = () => selectOption(options[2], false);
+            options[3].innerHTML = '🕙 Arrive 1 hour late';
+            options[3].onclick = () => selectOption(options[3], false);
+            document.getElementById('scenarioFeedback').innerHTML = '';
+            document.getElementById('nextScenarioBtn').style.display = 'none';
+            document.querySelectorAll('.option-btn').forEach(btn => btn.classList.remove('correct', 'incorrect'));
+        }
+
+
+        // --- FEATURE 3: AR/VR SIMULATION ---
+
+        function startARMode() {
+            hideAllSections();
+            document.getElementById('arContainer').style.display = 'block';
+            document.getElementById('arContainer').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function showTranslation(element, english, italian, example, phonetic, category) {
+            document.querySelectorAll('.ar-object').forEach(obj => obj.classList.remove('active'));
+            element.classList.add('active');
+
+            // Update detailed information
+            document.getElementById('arDetails').style.display = 'block';
+            document.getElementById('arEnglish').textContent = english;
+            document.getElementById('arItalian').textContent = italian;
+            document.getElementById('arCategory').textContent = category;
+            document.getElementById('arPhonetic').textContent = phonetic;
+            document.getElementById('practiceWord').textContent = english.toLowerCase();
+
+            const examples = {
+                'Coffee': ['Drink hot caffè in the morning', 'Italian caffè is very strong'],
+                'Window': ['Open the finestra for fresh air', 'Look through the finestra'],
+                'Phone': ['Use your telefono to call home', 'The telefono is ringing']
+            };
+            const wordExamples = examples[english];
+            document.getElementById('arExample1').textContent = wordExamples[0];
+            document.getElementById('arExample2').textContent = wordExamples[1];
+
+            // Reset practice area
+            document.getElementById('arPracticeInput').value = '';
+            document.getElementById('arPracticeFeedback').innerHTML = '';
+
+            userStats.points += 10;
+            updateStats();
+        }
+
+        function checkARPractice() {
+            const answer = document.getElementById('arPracticeInput').value.toLowerCase().trim();
+            const correctWord = document.getElementById('arItalian').textContent.toLowerCase().trim();
+            const practiceWord = document.getElementById('practiceWord').textContent;
+
+            if (answer === correctWord || (answer.includes('il') && correctWord === 'caffè') || (answer.includes('la') && correctWord === 'finestra')) {
+                document.getElementById('arPracticeFeedback').innerHTML = `<div style="color: #2ecc71; font-weight: bold;">🎉 Success! You correctly identified **${correctWord}** for ${practiceWord}! +20 points!</div>`;
+                userStats.points += 20;
+            } else {
+                document.getElementById('arPracticeFeedback').innerHTML = `<div style="color: #e74c3c; font-weight: bold;">❌ Incorrect. The correct word is **${correctWord}**. Try again!</div>`;
+            }
+            updateStats();
+        }
+
+        function playPronunciation() {
+            alert(`Simulating audio playback for: ${document.getElementById('arItalian').textContent} (${document.getElementById('arPhonetic').textContent})`);
+        }
+
+
+        // --- FEATURE 5: LOST IN TRANSLATION GAME ---
+
+        function startTranslationGame() {
+            hideAllSections();
+            document.getElementById('translationGame').style.display = 'block';
+            document.getElementById('translationGame').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function checkTranslation() {
+            const answer = document.getElementById('translationFix').value.toLowerCase();
+            const feedback = document.getElementById('translationFeedback');
+
+            if (answer.includes('raining heavily') || answer.includes('heavy rain') || answer.includes('it\'s pouring')) {
+                feedback.innerHTML = '<div style="color: #2ecc71; font-weight: bold;">🎉 Perfect! The correct translation is a phrase like "It\'s raining heavily" or "It\'s pouring." You understand the meaning, not just the words! +50 points!</div>';
+                userStats.points += 50;
+                updateStats();
+            } else {
+                feedback.innerHTML = '<div style="color: #e74c3c; font-weight: bold;">❌ Not quite. The idiom means it is raining very hard. Try another common English phrase for very heavy rain!</div>';
+            }
+        }
+
+        function loadNewChallenge(type) {
+            alert('Loading a new challenge of type: ' + type);
+            // In a real app, this would fetch new data. Here, we just clear the input.
+            document.getElementById('translationFix').value = '';
+            document.getElementById('translationFeedback').innerHTML = '';
+
+            // Simulate loading a new challenge
+            document.querySelector('#translationGame h3').textContent = '🔄 Lost in Translation Challenge (New)';
+            document.querySelector('.translation-step:nth-child(1) strong').textContent = 'Original (English)';
+            document.querySelector('.translation-step:nth-child(1)').childNodes[2].textContent = '"To let the cat out of the bag"';
+            document.querySelector('.translation-step:nth-child(3) strong').textContent = 'Spanish (Literal)';
+            document.querySelector('.translation-step:nth-child(3)').childNodes[2].textContent = '"Permitir que el gato salga de la bolsa"';
+            document.querySelector('.translation-step:nth-child(5) strong').textContent = 'German (Literal)';
+            document.querySelector('.translation-step:nth-child(5)').childNodes[2].textContent = '"Lassen Sie die Katze aus der Tasche"';
+            document.querySelector('.translation-step:nth-child(7) strong').textContent = 'Back to English';
+            document.querySelector('.translation-step:nth-child(7)').childNodes[2].textContent = '"Allow the feline to exit the satchel"';
+            document.querySelector('#translationGame p').textContent = 'This idiom went through multiple machine translations. Can you fix it?';
+            document.querySelector('.translation-step:nth-child(1) small').textContent = '🇺🇸 Idiom meaning: reveal a secret';
+        }
+
+
+        // --- FEATURE 4: SILENT PRACTICE MODE ---
+
+        function startSilentMode() {
+            hideAllSections();
+            document.getElementById('silentPractice').style.display = 'block';
+            document.getElementById('silentPractice').scrollIntoView({ behavior: 'smooth' });
+            // Start the timer simulation on entering silent mode
+            // This is a placeholder for a real countdown
+            document.getElementById('silentTimer').textContent = 30;
+        }
+
+        function checkSilentAnswer() {
+            const answer = document.getElementById('silentAnswer').value.toLowerCase().trim();
+            const correctWord = 'grazie';
+            const feedback = document.getElementById('silentFeedback');
+
+            if (answer === correctWord) {
+                feedback.innerHTML = '<div style="color: #2ecc71; font-weight: bold;">✅ Accurate! Your mental transcription (and lip-read) was correct. +15 points!</div>';
+                userStats.points += 15;
+            } else {
+                feedback.innerHTML = '<div style="color: #e74c3c; font-weight: bold;">❌ Inaccurate. The correct word was "Grazie". Check your visual memory and lip-reading next time.</div>';
+            }
+            updateStats();
+        }
+
+        function loadNewSilentChallenge() {
+            document.querySelector('#silentPractice .typing-challenge p:nth-child(2)').innerHTML = '“Mi scusi” (Simulated Native Silent-Video)';
+            document.querySelector('#silentPractice .typing-challenge p:nth-child(3)').innerHTML = 'Think the pronunciation in your head: "Mee skoo-zee"';
+            document.getElementById('silentAnswer').value = '';
+            document.getElementById('silentFeedback').innerHTML = '';
+            document.getElementById('silentTimer').textContent = 30;
+        }
+
+        // Initialize modals
+        window.onclick = function(event) {
+            const loginModal = document.getElementById('loginModal');
+            const signupModal = document.getElementById('signupModal');
+            if (event.target === loginModal || event.target === signupModal) {
+                closeModal();
+            }
+        }
+    </script>
+</body>
+</html>
